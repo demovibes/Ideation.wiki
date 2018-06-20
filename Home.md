@@ -1,10 +1,10 @@
-This page may get broken up into sub-pages but for the moment it is all in one. Please avoid "should" and "try to" in proposals, as even not fully fleshed out ideas are easier to provide improvements and suggestions for if they describe something explicitly rather than possibly optionally.
+This page may get broken up into sub-pages but for the moment it is all in one. Please avoid "should" and "try to" in proposals, as even not fully fleshed out ideas are easier to provide improvements and suggestions for if they describe something explicitly rather than possibly optional.
 
 In this document, if something applies to both moderators and admins, they will both be referred to by the title of "staff" to avoid writing it out.
 
 # Things to Discard
 
-This section is for things we definitely do not want to keep from the existing implementation. If you have an improvement for an existing feature to fix something you don't like, then that goes in the Proposals section.
+This section is for things we definitely do not want to keep from the existing implementation. If you have an improvement for an existing feature to fix something you don't like, then it goes in the Proposals section.
 
 ## DJ Random Power Hours
 
@@ -58,19 +58,19 @@ For lack of a better inclusive term, this includes the ability to pause the stan
 
 In allowing these, the site must:
 
-* Require at least 45m advance notice to schedule a show
-* Visually indicate users of upcoming shows (on any page, where possible)
-* Prevent users from queuing a song if it would fall during a show
+* Require at least 45 minutes advance notice to schedule a show
+* Visually indicate to users and visitors of upcoming shows (on any page, where possible)
+* Prevent users from queuing a song if it would end up playing during a show
   (_The current code may let you make the request, but holds it until the show is done_)
 
 ## Revamped DJ Random / DJ Arbitrary
 
-Rules should be simple and easy to summarize in a single oneliner message if anyone is asked. Though it should also have an FAQ entry.
+Rules should be simple and easy to summarize in a single oneliner message if anyone is asks, though it should also have an FAQ entry.
 
 Rules:
 * When asked to play or request a song, it will randomly choose from a pool of songs
   1. not played in the last day
-  2. are unlocked and have an average rating > 2 stars
+  2. unlocked and have an average rating > 2 stars
   3. or have < 5 votes cast
 * It will play a song if the queue is empty and the currently playing song finishes
 * It will request a song (just like any regular site user) if a jingle just played and the queue isn't empty
@@ -81,15 +81,15 @@ The site should have a single unified approval queue for all requested site chan
 
 ### Consensus and double checking
 
-Approvals or rejections of requests (at least songs) requires 3/5ths of all staff who have acted on a request in the last three months. (**This is to avoid waiting for people who got made staff but became less active.**) Once enough actions have been noted on a request, it will be removed from the request queue display of all staff who haven't dealt with it yet when they load or refresh their queue to cut down on the clutter.
+Approvals or rejections of requests (at least songs) requires 3/5ths of all staff who have acted on a request in the last three months. (_This is to avoid waiting for people who got made staff but became less active._) To cut down on clutter, a request will be removed from the request queue of all staff who haven't dealt with it yet when they load or refresh their queue once enough actions have been noted on a request.
 
-Staff must select from a small list of categories when rejecting a request, which will aggregated and sent to the user when enough actions have been reached so they have an idea why it wasn't approved. (**Approvals will just note it was approved, as before.**) These categories may be things such as "Too low fidelity or bitrate", "Violates site policy", etc.
+Staff must select from a small list of categories when rejecting a request, which will be aggregated and sent to the user when enough actions have been reached, so they have an idea why it wasn't approved. (_Approvals will just note it was approved, as before._) These categories may be things such as "Too low fidelity or bitrate," "Violates site policy," etc.
 
-Users can make a single appeal to overturn a rejected request, as long as they provide at least one new piece of information. This includes adding a info to a field not previously populated, changing an existing one, or putting more info into the request comment box, which will be visible to staff only. (**This comment box exists in the current site as well.**)
+Users can make a single appeal to overturn a rejected request, as long as they provide at least one new piece of information. This includes adding info to a field not previously populated, changing an existing one, or putting more info into the request comment box, which will be visible to staff only. (_This comment box exists in the current site as well._)
 
-User can appeal a rejected appear to request manual review by admins, the decision of which becomes final. Might be abused by those who perennially submit items which get rejected and could be annoying. The last three paragraphs and the following paragraph are more important.
+Users can appeal a rejected appeal to request manual review by admins, the decision of which becomes final. This might be abused by those who perennially submit items which get rejected and could be annoying. The last three paragraphs and the following paragraph are more important.
 
-Users with a minimum of 9 requests in the past 45 days with 2/3rds or more of those requests rejected will be prevented from submitting new requests. Approved appeals supersede the original request's rejection. **ex: a user uploads 9 things, and staff reject 6 out of the 9. They now have to wait for at least one of those rejections to become older than 45 days.**
+Users with a minimum of 9 requests in the past 45 days with 2/3rds or more of those requests rejected will be prevented from submitting new requests. Approved appeals supersede the original request's rejection and count as an approval, not a rejection. _ex: a user uploads 9 things, and staff reject 6 out of the 9. They now have to wait for at least one of those rejections to become older than 45 days._
 
 ### Simpler Alternative Proposal for Approvals Queue Updates
 
