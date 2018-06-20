@@ -93,9 +93,9 @@ Users with a minimum of 9 requests in the past 45 days with 2/3rds or more of th
 
 ### Simpler Alternative Proposal for Approvals Queue Updates
 
-As before, a single staff can approve or reject a request, though a reason will be required. All requests, their final state (approved, rejected), and who approved or rejected it will be stored in an admin accessible way. (**The existing site only logs the date and initiating user of changes made via the django CRUD backend.**)
+As before, a single staff can approve or reject a request, though a reason will be required. All requests, their final state (approved, rejected), and who approved or rejected it will be stored in an admin accessible way. (_The existing site only logs the date and initiating user of changes made via the django CRUD backend._)
 
-All approved requests' date and submitter (editor) will be made accessible to all users via the appropriate page linked to the object the request was about, where possible.
+All approved requests' date and submitter (editor) will be made accessible to all users via the appropriate page linked to the object page the request was about, where possible.
 
 ## Enhancements for Artists
 
@@ -107,21 +107,21 @@ Users linked with an artist page will be able to automatically change the status
 
 ### "Superartists"
 
-Artist pages will be enhanced to allow them to be compositions of two or more artists, for situations like xyce where the sum is greater than the parts and it is not a demogroup or simply a "long collboration." Users linked with a user that is part of a "superartist" will gain edit rights, as noted above, to the "superartist" as well.
+Artist pages will be enhanced to allow them to be compositions of two or more artists, for situations like xyce where the sum is greater than the parts and it is not a demogroup or simply a "long collaboration." Users linked with an artist forming part of a "superartist" will gain edit rights, as noted above, to the "superartist" as well.
 
 ## "Extra" links
 
-Staff can create and edit the types of links that can be added to items, and which types of items they apply to. (**The existing site has this feature, but we're going to go further.**) This system will allow staff to also indicate what kind of link it is i.e. part of a list of linkified icons, linkified image pulled from another website, or a plain text link with a user-given label. This is to avoid having special features built into item objects for things like Pouet IDs or user Twitter accounts and make it easier to update common link types easily if the target site changes their API.
+Staff can create and edit the types of links that can be added to items, and which types of items they apply to. (_The existing site has this feature, but we're going to go further._) This system will allow staff to also indicate what kind of link it is i.e. part of a list of linkified icons, linkified image pulled from another website, or a plain text link with a user-given label. This is to avoid having special features built into item objects for things like Pouet IDs or user Twitter accounts and make it easier to update common link types easily if the target site changes their API.
 
-The UI for adding an extra link will be changed to show already applied links, allowing a user to request an edit or to remove them, and new links as added by the user instead of a large table full of blank empty boxes. This is to help avoid having two links to Pouet or Demozoo on an object because a user didn't realize an empty field meant the website would add a new entry. Non-staff users also couldn't submit edits to existing links.
+The UI for adding an extra link will be changed to show already applied links, allowing a user to request an edit or to remove them, and new links as added by the user instead of a large table full of blank empty boxes. This is to help avoid having two links to Pouet or Demozoo on an object because a user didn't realize an empty field meant the website would add a new entry. Non-staff users also couldn't submit edits to existing links or add text-based download links.
 
-While a "correct song thread" will probably still exist in some form, with these and the ability for regular users to submit edit requests for artist and other pages, we may reduce the amount of things currently posted there as they could not be addressed in a more automatic fashion.
+While a "correct song thread" will probably still exist in some form, with these and the ability for regular users to submit edit requests for artist and other pages, we may reduce the amount of things currently posted there as they will now be addressable in a more automatic fashion.
 
 ## Define Policy
 
 The current site had many implicit rules that were incompletely followed or followed differently by many staff. Some staff would defer dealing with certain things, such as song uploads, for fear of making a regrettable mistake due to some unwritten rule.
 
-The new site should write down how things will be done, in a public and transparent way, so it is easier for staff to follow them and do so consistently. This may best be written as part of an FAQ page that staff can update rather than a bunch of paragraphs like typical "terms of service" pages.
+The new site should write down how things will be done, in a public and transparent way, so it is easier for staff to follow them and do so consistently. It also lets users and visitors know how the site operates. This may best be written as part of an FAQ page that staff can update rather than a bunch of paragraphs like typical "terms of service" pages.
 
 ## FAQ Updates
 
@@ -136,19 +136,22 @@ Edit logs for all objects, excluding FAQs and requests/reviews, should be visibl
 This has been debated many times, and both complicated and simple solutions have made people complain. This proposal hopes to balance both people's freedom to request what they want, with peoples desire not to always hear particular things often.
 
 **The rule is as follows:**
+
 A song will start with a two week (336 hour) lock time the first time it is requested. If it is requested again within 72 hours of unlocking, then 48 hours are added to the lock time. If it is requested greater than 72 hours after unlocking, the lock time will return to two weeks.
 
 _This means if a song is requested at noon on a Friday, and a user consistently requests it again as soon as it unlocks, nobody will be able to request it at noon on a Friday for 18 weeks._
 
-This avoids locking songs based on rating and makes it so longer lock times are directly influenced by the users themselves. It doesn't stop people from requesting particular songs but helps encourage variety it avoids the same songs every other week at the same time. The 72 hours after unlocking is so that if users request it in the middle of the week they will be encouraged to wait until the weekend, and if they request it on a Friday will be encouraged to do it on a Monday instead.
+This avoids locking songs based on rating and makes it so longer lock times are directly influenced by the users themselves. It doesn't stop people from requesting particular songs but helps encourage variety to avoid the same songs every other week at the same time. The 72 hours after unlocking is so that if users request it in the middle of the week they will be encouraged to wait until the weekend, and if they request it on a Friday will be encouraged to do it on a Monday instead.
 
 It seems easy to implement as well, as it has no fancy rolling windows or vote-based adjustment multipliers. Pseudo-Python used below:
 
 `
-if song.requests[-1] + song.lock_time + 72 < now:
-    song.lock_time = 336;
+# Assuming last request times are the number of seconds since the epoch
+
+if song.requests[-1] + song.lock_time + 72 * 60 < now:
+    song.lock_time = 336 * 60;
 else:
-    song.lock_time += 48;
+    song.lock_time += 48 * 60;
 `
 
 Any FAQ entry on this should just state how it works, in a non-technical way, without any opinions or commentary on it to avoid the idea that we're targeting any particular user or practice. This is not a suitable anti-crap session mechanism and it is not intended to be one.
@@ -159,10 +162,10 @@ Since you can't wish for more wishes, this is where the unlikely but fanciful id
 
 ## Demotion to or Tagging for Other Streams
 
-It seems somewhat reasonable that if some users are opposed to banning tunes and we cannot provide a download link for various reasons, that different streams should exist that help cater to these sorts of things.
+It seems somewhat reasonable that if some users are opposed to banning tunes and we cannot provide a download link for various reasons, that different streams should exist which cater to these sorts of things.
 
-Is a tune tangentially Scene related but many people consider it to be a game tune? Is this song not well rated, but some people really enjoy hearing it? These tunes could become only available for request on these streams so that those who don't mind hearing them can tune into the stream where they're playable.
+Is a tune tangentially Scene related but many people consider it to be a game tune? Is this song not well rated, but some people really enjoy hearing it? These tunes could become only available for request on certain streams so those who don't mind hearing them can tune into the stream where they're playable.
 
 This means instead of a tune getting banned for being awful to many, it would be unable to be queued for the default stream but could be heard on a secondary one that doesn't filter by rating or tag. This would require quite the rethink of architecture, because the site would now have to support multiple queues in the UI and broadcast multiple sources. In practice this means it would probably be limited to two streams, one default, and one "everything" stream.
 
-"Banned" tunes may still exist, as it's not impossible for a tune to later be found to have violated copyright or could otherwise cause the site trouble. However this would then be a more objective assessment.
+"Banned" tunes may still exist, as it's not impossible for a tune to later be found to have violated copyright or could otherwise cause the site trouble. However dealing with these would be more objective than past bannings.
