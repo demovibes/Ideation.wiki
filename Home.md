@@ -41,7 +41,7 @@ They need some enhancements, outlined in the Proposals section, but it was nice 
 
 The existing code supports OpenID, but Google (and others) switched to OAuth2, so we should keep the idea but update with the times.
 
-## Vagarant configuration
+## Vagrant configuration
 
 It seems useful to have an instance that is easily set up for people who want to develop on the site, regardless of whether it be client or server-side.
 
