@@ -31,7 +31,7 @@ They're sometimes cheesy, but people like them.
 
 ## Oneliner
 
-It should go without saying any new site would have one, but these days many sites are built without shoutboxes or oneliners and all dozen of us who talk way too much on the website would be sad without it. Might be nice to make the "Chat" page a first-class citizen in the app (ability to be properly styled and in the same orientation as on a normal desktop page for when we have mobile-abled themes that may omit the oneliner on most pages to get as much space back as possible.
+It should go without saying any new site would have one, but these days many sites are built without shoutboxes or oneliners and all dozen of us who talk way too much on the website would be sad without it. Might be nice to make the "Chat" page a first-class citizen in the app (ability to be properly styled and in the same orientation as on a normal desktop page) for when we have mobile-abled themes that may omit the oneliner on most pages to get as much space back as possible.
 
 ## "Extra" links
 
@@ -68,12 +68,15 @@ In allowing these, the site must:
 Rules should be simple and easy to summarize in a single oneliner message if anyone is asks, though it should also have an FAQ entry.
 
 Rules:
-* When asked to play or request a song, it will randomly choose from a pool of songs
-  1. not played in the last day
-  2. unlocked and have an average rating > 2 stars
-  3. or have < 5 votes cast
+* When asked to play or request a song, it will randomly choose from a pool composed of the following song groups:
+  1. unlocked, length < 7 minutes long, and have an average rating > 2 stars
+  2. not played in the last day and have < 5 votes cast
 * It will play a song if the queue is empty and the currently playing song finishes
-* It will request a song (just like any regular site user) if a jingle just played and the queue isn't empty
+* It will request a song if a jingle just played and the queue isn't empty
+
+_When requesting a song after a jingle, is to be processed and behave the same as if done by a regular site user. If no song passing the above criteria is found after 10 attempts, the last failed attempt will be used. (This will only show up in instances with low song counts and avoids_ dreadful _dead air.)_
+
+_The [current code](https://github.com/penamety/demovibes/blob/master/demovibes/queuefetcher.py#L125) makes a few properties of this algorithm configurable such as the agent's name and the max song length to filter by. There's no reason all of the numbers listed above couldn't be configurable in this version._
 
 ## Updates to the approval queue[s]
 
