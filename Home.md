@@ -146,18 +146,20 @@ _This means if a song is requested at noon on a Friday, and a user consistently 
 
 This avoids locking songs based on rating and makes it so longer lock times are directly influenced by the users themselves. It doesn't stop people from requesting particular songs but helps encourage variety to avoid the same songs every other week at the same time. The 72 hours after unlocking is so that if users request it in the middle of the week they will be encouraged to wait until the weekend, and if they request it on a Friday will be encouraged to do it on a Monday instead.
 
-It seems easy to implement as well, as it has no fancy rolling windows or vote-based adjustment multipliers. Pseudo-Python used below:
+It seems easy to implement as well, as it has no fancy rolling windows or vote-based adjustment multipliers. In Pseudo-Python:
 
-`
+```python
 # Assuming last request times are the number of seconds since the epoch
 
 if song.requests[-1] + song.lock_time + 72 * 60 < now:
     song.lock_time = 336 * 60;
 else:
     song.lock_time += 48 * 60;
-`
+```
 
 Any FAQ entry on this should just state how it works, in a non-technical way, without any opinions or commentary on it to avoid the idea that we're targeting any particular user or practice. This is not a suitable anti-crap session mechanism and it is not intended to be one.
+
+_As with the DJ Random section, the number parts of this could be made configurable so different instances would be allowed to change it up. Setting the lock time extension hours to zero would disable the above behavior._
 
 # If I Could Wish for Infinite Genies...
 
