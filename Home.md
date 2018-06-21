@@ -151,10 +151,10 @@ It seems easy to implement as well, as it has no fancy rolling windows or vote-b
 ```python
 # Assuming last request times are the number of seconds since the epoch
 
-if song.requests[-1] + song.lock_time + 72 * 60 < now:
-    song.lock_time = 336 * 60;
+if song.requests[-1] + (song.lock_time + 72) * 3600 < now:
+    song.lock_time = 336;
 else:
-    song.lock_time += 48 * 60;
+    song.lock_time += 48;
 ```
 
 Any FAQ entry on this should just state how it works, in a non-technical way, without any opinions or commentary on it to avoid the idea that we're targeting any particular user or practice. This is not a suitable anti-crap session mechanism and it is not intended to be one.
