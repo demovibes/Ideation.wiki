@@ -120,6 +120,12 @@ The UI for adding an extra link will be changed to show already applied links, a
 
 While a "correct song thread" will probably still exist in some form, with these and the ability for regular users to submit edit requests for artist and other pages, we may reduce the amount of things currently posted there as they will now be addressable in a more automatic fashion.
 
+## Other Object Enhancements
+
+At the moment, songs that are a remix of two or more different songs (mashups) can only list one as their parent. If there's other things like this (similar to superartists), they should be fixed as well.
+
+The edit forms for relationships like these would be best suited as a search box that automatically provides suggestions and fills in the ID for the user, rather than expecting them to know or have to look it up. Multi-select relationships can behave similarly, as having to scroll through the list of artists to select the ones you need for a newly uploaded song or incompletely attributed coop is currently a pain.
+
 ## Define Policy
 
 The current site had many implicit rules that were incompletely followed or followed differently by many staff. Some staff would defer dealing with certain things, such as song uploads, for fear of making a regrettable mistake due to some unwritten rule.
