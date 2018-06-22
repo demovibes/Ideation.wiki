@@ -175,6 +175,10 @@ Since you can't wish for more wishes, this is where the unlikely but fanciful id
 
 [Visit page for full article](https://github.com/demovibes/Ideation/wiki/Virtual-Digital-Reward-System-for-Site-Donations-or-Other-Contributions).
 
+## Let users queue a locked/banned tune once a month or so
+
+[Full proposal here](https://github.com/demovibes/Ideation/wiki/Monthly-%22override%22-tokens)
+
 ## Demotion to or Tagging for Other Streams
 
 It seems somewhat reasonable that if some users are opposed to banning tunes and we cannot provide a download link for various reasons, that different streams should exist which cater to these sorts of things.
