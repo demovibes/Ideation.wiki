@@ -12,7 +12,10 @@ The reward system should have the following qualities:
   * Uploading new images to objects (artists, albums, etc.)
   * Adding new information to objects (songs, artists, etc.)
   * Editing and updating information on objects
-* Fruit should also be very easily transferable to other users in recognition for doing things by way of tips on uploaded images, forum posts, song comments, and other tangible contributions.
+* Fruit should also be very easily transferable to other users in recognition for doing things by way of tips on uploaded images, forum posts, song comments, other tangible contributions, or by direct transfer.
+* Users must be free to tip for any reason and in any amount they choose.
+
+Tipping is kind of important here, as even if a user amasses more fruit than they can reasonably spend on the goal or goals, tips can show that people appreciate them.
 
 # nyingen's stuff can go here (or you can move your section above mine)
 ...
