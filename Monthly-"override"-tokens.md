@@ -2,6 +2,8 @@
 
 This proposal differs from Starchaser's "currency" proposal in that the tokens I describe are not transferable, cannot be earned, and are distributed equally (but remain scarce), so I've put this on its own page.
 
+[Starchaser's idea is here, please read both!](https://github.com/demovibes/Ideation/wiki/Virtual-Digital-Reward-System-for-Site-Donations-or-Other-Contributions)
+
 ## The problem: 
 
 On the old Necta, if you missed a replay of a popular song, you were out of luck for several weeks, possibly over a month depending on the song's rating. Starchaser's proposed lock system addresses part of this, but there are several scenarios in which it would be nice for users to be able to temporarily ignore the lock system and queue a tune anyway:
